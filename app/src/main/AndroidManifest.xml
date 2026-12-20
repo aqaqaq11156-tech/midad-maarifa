@@ -9,6 +9,11 @@
         android:label="@string/app_name"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:usesCleartextTraffic="false">
+
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-1994092424664036~9559908085" />
+
         <activity
             android:name=".MidadMainActivity"
             android:exported="true"
