@@ -10,8 +10,8 @@ android {
         applicationId "org.midad.maarifa.edu"
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.1"
     }
 
     buildTypes {
@@ -26,4 +26,5 @@ android {
 }
 
 dependencies {
+    implementation 'com.google.android.gms:play-services-ads:23.6.0'
 }
