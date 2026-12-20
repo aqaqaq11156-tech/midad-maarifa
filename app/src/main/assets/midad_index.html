@@ -18043,9 +18043,9 @@ table { text-indent: 0; border-color: inherit; border-collapse: collapse; }
     (function () {
       // Child-safe AdMob configuration constants (replace with real AdMob IDs after account approval)
       window.MIDAD_ADS_CONFIG = {
-        appId: 'ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY',
-        bannerUnitId: 'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB',
-        interstitialUnitId: 'ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII',
+        appId: 'ca-app-pub-1994092424664036~9559908085',
+        bannerUnitId: 'ca-app-pub-1994092424664036/7049615619',
+        interstitialUnitId: 'ca-app-pub-1994092424664036/1761309114',
         tagForChildDirectedTreatment: true,
         maxAdContentRating: 'G',
         minCooldownMs: 45000 // never spam students with back-to-back ads
@@ -18097,6 +18097,10 @@ table { text-indent: 0; border-color: inherit; border-collapse: collapse; }
         if (!offBar) return;
         if (navigator.onLine) offBar.classList.remove('show');
         else offBar.classList.add('show');
+      }
+            if (window.NativeBridge && typeof window.NativeBridge.showChildSafeAd === 'function') {
+        const b = document.getElementById('midad-banner-bottom');
+        if (b) b.style.display = 'none';
       }
       window.addEventListener('online', updateOnlineStatus);
       window.addEventListener('offline', updateOnlineStatus);
