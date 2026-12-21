@@ -7,6 +7,7 @@ import android.print.PrintAttributes;
 import android.print.PrintDocumentAdapter;
 import android.print.PrintManager;
 import android.view.Gravity;
+import android.view.View;
 import android.view.Window;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
@@ -18,6 +19,7 @@ import android.widget.LinearLayout;
 import androidx.annotation.NonNull;
 
 import com.google.android.gms.ads.AdError;
+import com.google.android.gms.ads.AdListener;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdSize;
 import com.google.android.gms.ads.AdView;
@@ -138,10 +140,22 @@ public class MidadMainActivity extends Activity {
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f);
         root.addView(webView, webParams);
 
-        // Non-intrusive Bottom Banner AdView (below WebView — never covers reading!)
+        // Offline-friendly Banner AdView: starts GONE and only becomes VISIBLE when an ad loads online
         bannerAdView = new AdView(this);
         bannerAdView.setAdSize(AdSize.BANNER);
         bannerAdView.setAdUnitId(BANNER_UNIT_ID);
+        bannerAdView.setVisibility(View.GONE);
+        bannerAdView.setAdListener(new AdListener() {
+            @Override
+            public void onAdLoaded() {
+                bannerAdView.setVisibility(View.VISIBLE);
+            }
+
+            @Override
+            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+                bannerAdView.setVisibility(View.GONE);
+            }
+        });
         LinearLayout.LayoutParams adParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         adParams.gravity = Gravity.CENTER_HORIZONTAL;
