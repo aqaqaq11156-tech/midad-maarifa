@@ -924,8 +924,275 @@ table { text-indent: 0; border-color: inherit; border-collapse: collapse; }
       #midad-offline-bar { display: none !important; }
     }
   </style>
+
+  <style id="midad-v3-theme-and-tools">
+    /* DISTINCT VISUAL IDENTITY: Royal Indigo + Warm Amber (separate from Rafiq) */
+    :root {
+      --midad-primary: #3730a3;
+      --midad-primary-dark: #1e1b4b;
+      --midad-accent: #d97706;
+      --midad-accent-soft: #fef3c7;
+      --midad-surface: #ffffff;
+      --midad-bg: #f4f3ff;
+      --midad-text: #1e1b4b;
+      --midad-muted: #4b5563;
+      --midad-border: #e0e7ff;
+    }
+
+    body.midad-theme-sepia {
+      --midad-bg: #faf3e0;
+      --midad-surface: #fffdf5;
+      --midad-text: #3b2f1e;
+      --midad-muted: #6b5b45;
+      --midad-border: #e6d5b8;
+      background: #faf3e0 !important;
+      color: #3b2f1e !important;
+    }
+
+    body.midad-theme-dark {
+      --midad-bg: #0f172a;
+      --midad-surface: #1e293b;
+      --midad-text: #f1f5f9;
+      --midad-muted: #cbd5e1;
+      --midad-border: #334155;
+      background: #0f172a !important;
+      color: #f1f5f9 !important;
+    }
+    body.midad-theme-dark .midad-hub-sheet,
+    body.midad-theme-dark .midad-card {
+      background: #1e293b !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    body.midad-theme-dark .midad-input,
+    body.midad-theme-dark textarea.midad-input {
+      background: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-color: #475569 !important;
+    }
+
+    body.midad-font-sm { font-size: 14px !important; }
+    body.midad-font-md { font-size: 16px !important; }
+    body.midad-font-lg { font-size: 18px !important; }
+    body.midad-font-xl { font-size: 20px !important; }
+
+    /* Remove offline blocker permanently */
+    #midad-offline-bar { display: none !important; visibility: hidden !important; pointer-events: none !important; }
+
+    /* Give space for bottom navigation hub bar */
+    body { padding-bottom: 84px !important; background-color: var(--midad-bg); }
+
+    /* Distinct top accent bar */
+    #midad-v3-ribbon {
+      background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 60%, #4338ca 100%);
+      color: #ffffff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 3px solid #d97706;
+      font-family: system-ui, -apple-system, sans-serif;
+      direction: rtl;
+    }
+    #midad-v3-ribbon .midad-badge-offline {
+      background: rgba(217, 119, 6, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      color: #fef3c7;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Bottom Offline Study Hub Bar */
+    #midad-hub-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 9990;
+      background: #1e1b4b;
+      border-top: 2px solid #d97706;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      padding: 6px 4px;
+      direction: rtl;
+      box-shadow: 0 -4px 18px rgba(30, 27, 75, 0.28);
+    }
+    #midad-hub-bar button {
+      background: transparent;
+      color: #c7d2fe;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 2px;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      line-height: 1.15;
+    }
+    #midad-hub-bar button .midad-ico { font-size: 17px; }
+    #midad-hub-bar button.active {
+      background: #3730a3;
+      color: #fef3c7;
+    }
+
+    /* Drawer / Sheet Overlay */
+    #midad-hub-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9995;
+      background: rgba(15, 23, 42, 0.62);
+      align-items: flex-end;
+      justify-content: center;
+      direction: rtl;
+    }
+    #midad-hub-modal.show { display: flex; }
+    .midad-hub-sheet {
+      width: 100%;
+      max-width: 680px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #ffffff;
+      color: #1e1b4b;
+      border-radius: 20px 20px 0 0;
+      border-top: 4px solid #3730a3;
+      padding: 16px 16px 28px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.28);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .midad-sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--midad-border);
+    }
+    .midad-sheet-title { font-size: 17px; font-weight: 900; margin: 0; }
+    .midad-close-btn {
+      background: #e0e7ff;
+      color: #1e1b4b;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .midad-card {
+      background: #f8fafc;
+      border: 1px solid var(--midad-border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .midad-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .midad-kpi {
+      background: #eef2ff;
+      color: #1e1b4b;
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .midad-kpi b { display: block; font-size: 20px; color: #3730a3; }
+    .midad-kpi span { font-size: 11px; font-weight: 700; color: #4338ca; }
+    .midad-btn {
+      background: #3730a3;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .midad-btn-amber { background: #d97706; color: #fff; }
+    .midad-btn-soft { background: #e0e7ff; color: #1e1b4b; }
+    .midad-input {
+      width: 100%;
+      border: 1px solid #c7d2fe;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 14px;
+      margin-bottom: 8px;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+    .midad-flashcard {
+      background: linear-gradient(145deg, #312e81, #4338ca);
+      color: #fff;
+      border-radius: 16px;
+      padding: 26px 16px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid #d97706;
+      margin-bottom: 10px;
+      user-select: none;
+    }
+    .midad-flashcard.flipped {
+      background: linear-gradient(145deg, #92400e, #d97706);
+      border-color: #fde68a;
+    }
+    .midad-badge-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin: 3px;
+      background: #e5e7eb;
+      color: #4b5563;
+    }
+    .midad-badge-pill.unlocked {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #d97706;
+    }
+    .midad-note-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--midad-border);
+      padding: 8px 0;
+    }
+    .midad-note-item:last-child { border-bottom: none; }
+    @media print {
+      #midad-v3-ribbon, #midad-hub-bar, #midad-hub-modal { display: none !important; }
+      body { padding-bottom: 0 !important; background: #fff !important; }
+    }
+  </style>
+
 </head>
 <body class="bg-slate-100 text-slate-900">
+
+  <div id="midad-v3-ribbon" class="no-print">
+    <div>
+      <div style="font-weight:900;font-size:15px;">مداد المعرفة — مساحة الدراسة المتكاملة</div>
+      <div style="font-size:11px;color:#c7d2fe;">الإصدار 1.2 • بطاقات، ملاحظات، مؤقت مذاكرة وتتبع التقدّم</div>
+    </div>
+    <span class="midad-badge-offline">يعمل بدون إنترنت</span>
+  </div>
+
 <!-- Control Panel (No Print) -->
   <section class="no-print w-full max-w-5xl bg-slate-900 text-white rounded-3xl p-4 sm:p-6 mb-5 shadow-xl border border-slate-700 space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -18094,9 +18361,7 @@ table { text-indent: 0; border-color: inherit; border-collapse: collapse; }
       const offBar = document.getElementById('midad-offline-bar');
       const retryBtn = document.getElementById('midad-retry-net');
       function updateOnlineStatus() {
-        if (!offBar) return;
-        if (navigator.onLine) offBar.classList.remove('show');
-        else offBar.classList.add('show');
+        if (offBar) offBar.classList.remove('show');
       }
             if (window.NativeBridge && typeof window.NativeBridge.showChildSafeAd === 'function') {
         const b = document.getElementById('midad-banner-bottom');
@@ -18108,5 +18373,365 @@ table { text-indent: 0; border-color: inherit; border-collapse: collapse; }
       updateOnlineStatus();
     })();
   </script>
+
+  <!-- Offline Local Study Hub Bar (v1.2) -->
+  <nav id="midad-hub-bar" class="no-print" aria-label="أدوات مداد المعرفة">
+    <button type="button" data-midad-tab="home" class="active"><span class="midad-ico">📚</span><span>الدراسة</span></button>
+    <button type="button" data-midad-tab="progress"><span class="midad-ico">📊</span><span>تقدّمي</span></button>
+    <button type="button" data-midad-tab="cards"><span class="midad-ico">🗂️</span><span>بطاقات</span></button>
+    <button type="button" data-midad-tab="notes"><span class="midad-ico">📝</span><span>ملاحظاتي</span></button>
+    <button type="button" data-midad-tab="timer"><span class="midad-ico">⏱️</span><span>المؤقت والعرض</span></button>
+  </nav>
+
+  <div id="midad-hub-modal" class="no-print" role="dialog" aria-modal="true">
+    <div class="midad-hub-sheet">
+      <div class="midad-sheet-head">
+        <h3 id="midad-sheet-title" class="midad-sheet-title">أدوات مداد المعرفة</h3>
+        <button type="button" id="midad-hub-close" class="midad-close-btn">إغلاق</button>
+      </div>
+      <div id="midad-sheet-body"></div>
+    </div>
+  </div>
+
+
+  <script id="midad-v3-local-tools">
+    (function () {
+      const STORAGE_KEY = 'midad_maarifa_v3_state';
+      const todayKey = () => new Date().toISOString().slice(0, 10);
+
+      const DEFAULT_CARDS = [
+        { id: 'c1', sub: 'رياضيات', q: 'ما هي قاعدة القاسم المشترك الأكبر (PGCD) باستخدام خوارزمية إقليدس؟', a: 'نكرر القسمة الإقليدية للعدد الأكبر على الأصغر حتى نحصل على باقٍ صفر؛ آخر باقٍ غير معدوم هو PGCD.' },
+        { id: 'c2', sub: 'فيزياء', q: 'ما قانون السرعة المتوسطة؟', a: 'السرعة = المسافة ÷ الزمن (v = d / t) وتُقاس بـ m/s أو km/h.' },
+        { id: 'c3', sub: 'عربية', q: 'متى يُعرب الفعل المضارع مرفوعاً بثبوت النون؟', a: 'إذا كان من الأفعال الخمسة ولم يُسبق بناصب أو جازم (مثل: يكتبون، تكتبين).' },
+        { id: 'c4', sub: 'علوم', q: 'ما الوظيفة الأساسية للإنزيمات في الجهاز الهضمي؟', a: 'تسرّع تفكيك الجزيئات الغذائية المعقدة إلى مغذيات بسيطة قابلة للامتصاص.' },
+        { id: 'c5', sub: 'تاريخ', q: 'في أي تاريخ اندلعت ثورة التحرير الجزائرية؟', a: 'في الفاتح من نوفمبر 1954.' },
+        { id: 'c6', sub: 'إنجليزية', q: 'What is the past simple form of the verb "write"?', a: 'Wrote (and past participle: written).' },
+        { id: 'c7', sub: 'فرنسية', q: 'Comment forme-t-on le futur simple des verbes du 1er groupe ?', a: 'Infinitif du verbe + terminaisons : -ai, -as, -a, -ons, -ez, -ont.' },
+        { id: 'c8', sub: 'رياضيات', q: 'ما مجموع زوايا أي مثلث في الهندسة المستوية؟', a: '180 درجة دائماً.' },
+        { id: 'c9', sub: 'فيزياء', q: 'ما وحدة قياس المقاومة الكهربائية؟', a: 'الأوم (Ohm - Ω) وتُحسب بقانون أوم: R = U / I.' },
+        { id: 'c10', sub: 'عربية', q: 'ما علامة نصب جمع المؤنث السالم؟', a: 'الكسرة نيابةً عن الفتحة (مثل: كرّمتُ المتفوقاتِ).' },
+        { id: 'c11', sub: 'علوم', q: 'ما العضو المسؤول عن امتصاص المغذيات في جسم الإنسان؟', a: 'الزغابات المعوية داخل المعي الدقيق.' },
+        { id: 'c12', sub: 'جغرافيا', q: 'ما هي أكبر دولة في قارة إفريقيا من حيث المساحة؟', a: 'الجزائر (حوالي 2.38 مليون كلم²).' }
+      ];
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return {
+          gradedCount: 0,
+          streakDays: 1,
+          lastActiveDay: todayKey(),
+          pomoSessions: 0,
+          studyMinutes: 0,
+          masteredCards: [],
+          notes: [
+            { id: 'n1', text: 'مراجعة قواعد الرياضيات والفيزياء قبل الامتحان', pinned: true, done: false }
+          ],
+          theme: 'light',
+          fontSize: 'md'
+        };
+      }
+
+      const state = loadState();
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function touchStreak() {
+        const t = todayKey();
+        if (state.lastActiveDay !== t) {
+          const prev = new Date(state.lastActiveDay + 'T00:00:00');
+          const curr = new Date(t + 'T00:00:00');
+          const diff = Math.round((curr - prev) / 86400000);
+          state.streakDays = diff === 1 ? (state.streakDays || 1) + 1 : 1;
+          state.lastActiveDay = t;
+          saveState();
+        }
+      }
+      touchStreak();
+
+      function applyDisplayPrefs() {
+        document.body.classList.remove('midad-theme-sepia', 'midad-theme-dark', 'midad-font-sm', 'midad-font-md', 'midad-font-lg', 'midad-font-xl');
+        if (state.theme === 'sepia') document.body.classList.add('midad-theme-sepia');
+        if (state.theme === 'dark') document.body.classList.add('midad-theme-dark');
+        document.body.classList.add('midad-font-' + (state.fontSize || 'md'));
+      }
+      applyDisplayPrefs();
+
+      // Track grading actions locally
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        const txt = (btn.textContent || '').trim();
+        if (txt.includes('تصحيح الورقة')) {
+          state.gradedCount = (state.gradedCount || 0) + 1;
+          touchStreak();
+          saveState();
+        }
+      });
+
+      // Local Pomodoro timer state
+      let timerTotal = 25 * 60;
+      let timerLeft = 25 * 60;
+      let timerHandle = null;
+      let cardIndex = 0;
+      let cardFlipped = false;
+
+      function fmtTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return m + ':' + s;
+      }
+
+      const modal = document.getElementById('midad-hub-modal');
+      const bodyEl = document.getElementById('midad-sheet-body');
+      const titleEl = document.getElementById('midad-sheet-title');
+      const closeBtn = document.getElementById('midad-hub-close');
+      const barBtns = document.querySelectorAll('#midad-hub-bar button');
+
+      function setActiveTab(tab) {
+        barBtns.forEach((b) => b.classList.toggle('active', b.dataset.midadTab === tab));
+      }
+
+      function renderProgress() {
+        titleEl.textContent = '📊 لوحة تقدّمي وإنجازاتي (محلياً)';
+        const mastered = (state.masteredCards || []).length;
+        const badges = [
+          { label: 'أول ورقة مصححة', ok: state.gradedCount >= 1 },
+          { label: 'مثابر (5 أوراق)', ok: state.gradedCount >= 5 },
+          { label: 'حافظ البطاقات (3+)', ok: mastered >= 3 },
+          { label: 'سلسلة 3 أيام', ok: state.streakDays >= 3 },
+          { label: 'جلسة تركيز مكتملة', ok: state.pomoSessions >= 1 },
+          { label: 'كاتب ملاحظات', ok: (state.notes || []).length >= 2 }
+        ];
+        bodyEl.innerHTML =
+          '<div class="midad-kpi-grid">' +
+            '<div class="midad-kpi"><b>' + (state.gradedCount || 0) + '</b><span>أوراق مصححة</span></div>' +
+            '<div class="midad-kpi"><b>' + (state.streakDays || 1) + '</b><span>أيام متتالية</span></div>' +
+            '<div class="midad-kpi"><b>' + mastered + '/' + DEFAULT_CARDS.length + '</b><span>بطاقات محفوظة</span></div>' +
+          '</div>' +
+          '<div class="midad-card">' +
+            '<div style="font-weight:900;margin-bottom:6px;">⏱️ وقت التركيز المسجّل: ' + (state.studyMinutes || 0) + ' دقيقة (' + (state.pomoSessions || 0) + ' جلسات)</div>' +
+            '<div style="font-size:12px;color:var(--midad-muted);">كل إحصائياتك محفوظة محلياً داخل هاتفك وتعمل بالكامل بدون إنترنت.</div>' +
+          '</div>' +
+          '<div class="midad-card">' +
+            '<div style="font-weight:900;margin-bottom:6px;">🏅 الشارات المحلية</div>' +
+            badges.map(b => '<span class="midad-badge-pill ' + (b.ok ? 'unlocked' : '') + '">' + (b.ok ? '✅ ' : '🔒 ') + b.label + '</span>').join('') +
+          '</div>' +
+          '<button type="button" class="midad-btn midad-btn-soft" id="midad-reset-stats">إعادة ضبط الإحصائيات</button>';
+
+        const resetBtn = document.getElementById('midad-reset-stats');
+        if (resetBtn) {
+          resetBtn.onclick = () => {
+            state.gradedCount = 0;
+            state.pomoSessions = 0;
+            state.studyMinutes = 0;
+            state.masteredCards = [];
+            saveState();
+            renderProgress();
+          };
+        }
+      }
+
+      function renderCards() {
+        titleEl.textContent = '🗂️ بطاقات المراجعة التفاعلية';
+        const c = DEFAULT_CARDS[cardIndex % DEFAULT_CARDS.length];
+        const isMastered = (state.masteredCards || []).includes(c.id);
+        bodyEl.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;font-weight:800;">' +
+            '<span>المادة: ' + c.sub + ' (' + ((cardIndex % DEFAULT_CARDS.length) + 1) + '/' + DEFAULT_CARDS.length + ')</span>' +
+            '<span style="color:#d97706;">' + (isMastered ? '✅ تم إتقانها' : '📌 قيد المراجعة') + '</span>' +
+          '</div>' +
+          '<div id="midad-fc" class="midad-flashcard ' + (cardFlipped ? 'flipped' : '') + '">' +
+            '<div style="font-size:12px;opacity:.85;margin-bottom:8px;">' + (cardFlipped ? 'الإجابة النموذجية (اضغط للعودة للسؤال)' : 'السؤال (اضغط لإظهار الإجابة)') + '</div>' +
+            '<div style="font-size:17px;font-weight:900;line-height:1.55;">' + (cardFlipped ? c.a : c.q) + '</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+            '<button type="button" class="midad-btn midad-btn-amber" id="midad-fc-master">' + (isMastered ? 'إزالة من المحفوظة' : '✅ حفظت هذه البطاقة') + '</button>' +
+            '<button type="button" class="midad-btn" id="midad-fc-next">البطاقة التالية ⬅️</button>' +
+            '<button type="button" class="midad-btn midad-btn-soft" id="midad-fc-prev">➡️ السابقة</button>' +
+          '</div>';
+
+        document.getElementById('midad-fc').onclick = () => { cardFlipped = !cardFlipped; renderCards(); };
+        document.getElementById('midad-fc-next').onclick = () => { cardIndex = (cardIndex + 1) % DEFAULT_CARDS.length; cardFlipped = false; renderCards(); };
+        document.getElementById('midad-fc-prev').onclick = () => { cardIndex = (cardIndex - 1 + DEFAULT_CARDS.length) % DEFAULT_CARDS.length; cardFlipped = false; renderCards(); };
+        document.getElementById('midad-fc-master').onclick = () => {
+          const list = new Set(state.masteredCards || []);
+          if (list.has(c.id)) list.delete(c.id);
+          else list.add(c.id);
+          state.masteredCards = Array.from(list);
+          saveState();
+          renderCards();
+        };
+      }
+
+      function renderNotes() {
+        titleEl.textContent = '📝 ملاحظاتي وقائمة المراجعة (محلياً)';
+        const notes = state.notes || [];
+        const listHtml = notes.length === 0
+          ? '<div style="font-size:13px;color:var(--midad-muted);text-align:center;padding:12px;">لا توجد ملاحظات بعد. أضف أول ملاحظة للمراجعة!</div>'
+          : notes.map((n, i) =>
+              '<div class="midad-note-item">' +
+                '<div style="flex:1;font-size:14px;' + (n.done ? 'text-decoration:line-through;opacity:.6;' : '') + '">' +
+                  (n.pinned ? '⭐ ' : '') + n.text.replace(/</g, '&lt;') +
+                '</div>' +
+                '<div style="display:flex;gap:4px;">' +
+                  '<button type="button" class="midad-btn midad-btn-soft" data-pin="' + i + '">⭐</button>' +
+                  '<button type="button" class="midad-btn midad-btn-soft" data-done="' + i + '">' + (n.done ? '↩️' : '✓') + '</button>' +
+                  '<button type="button" class="midad-btn midad-btn-soft" data-del="' + i + '">🗑️</button>' +
+                '</div>' +
+              '</div>'
+            ).join('');
+
+        bodyEl.innerHTML =
+          '<div class="midad-card">' +
+            '<textarea id="midad-note-input" class="midad-input" rows="2" placeholder="اكتب ملاحظة أو هدف مراجعة جديد..."></textarea>' +
+            '<button type="button" class="midad-btn" id="midad-note-add">+ إضافة ملاحظة</button>' +
+          '</div>' +
+          '<div class="midad-card">' + listHtml + '</div>';
+
+        document.getElementById('midad-note-add').onclick = () => {
+          const inp = document.getElementById('midad-note-input');
+          const val = (inp.value || '').trim();
+          if (!val) return;
+          state.notes = state.notes || [];
+          state.notes.unshift({ id: 'n' + Date.now(), text: val, pinned: false, done: false });
+          saveState();
+          renderNotes();
+        };
+        bodyEl.querySelectorAll('[data-pin]').forEach((b) => b.onclick = () => {
+          const idx = Number(b.dataset.pin);
+          state.notes[idx].pinned = !state.notes[idx].pinned;
+          state.notes.sort((a, z) => (z.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+          saveState();
+          renderNotes();
+        });
+        bodyEl.querySelectorAll('[data-done]').forEach((b) => b.onclick = () => {
+          const idx = Number(b.dataset.done);
+          state.notes[idx].done = !state.notes[idx].done;
+          saveState();
+          renderNotes();
+        });
+        bodyEl.querySelectorAll('[data-del]').forEach((b) => b.onclick = () => {
+          const idx = Number(b.dataset.del);
+          state.notes.splice(idx, 1);
+          saveState();
+          renderNotes();
+        });
+      }
+
+      function renderTimerAndDisplay() {
+        titleEl.textContent = '⏱️ مؤقت المذاكرة وإعدادات العرض';
+        bodyEl.innerHTML =
+          '<div class="midad-card" style="text-align:center;">' +
+            '<div style="font-size:13px;font-weight:800;margin-bottom:6px;">مؤقت جلسة التركيز (Pomodoro)</div>' +
+            '<div id="midad-timer-display" style="font-size:38px;font-weight:900;color:#3730a3;letter-spacing:2px;margin:6px 0;">' + fmtTime(timerLeft) + '</div>' +
+            '<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;">' +
+              '<button type="button" class="midad-btn midad-btn-soft" data-min="5">5 د</button>' +
+              '<button type="button" class="midad-btn midad-btn-soft" data-min="15">15 د</button>' +
+              '<button type="button" class="midad-btn midad-btn-soft" data-min="25">25 د</button>' +
+              '<button type="button" class="midad-btn midad-btn-soft" data-min="45">45 د</button>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;justify-content:center;">' +
+              '<button type="button" class="midad-btn midad-btn-amber" id="midad-t-toggle">' + (timerHandle ? '⏸ إيقاف مؤقت' : '▶ بدء الجلسة') + '</button>' +
+              '<button type="button" class="midad-btn midad-btn-soft" id="midad-t-reset">↺ إعادة</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="midad-card">' +
+            '<div style="font-weight:900;margin-bottom:8px;">🎨 مظهر التطبيق (لراحة العين)</div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">' +
+              '<button type="button" class="midad-btn ' + (state.theme === 'light' ? '' : 'midad-btn-soft') + '" data-theme="light">☀️ فاتح</button>' +
+              '<button type="button" class="midad-btn ' + (state.theme === 'sepia' ? '' : 'midad-btn-soft') + '" data-theme="sepia">📜 ورقي دافئ</button>' +
+              '<button type="button" class="midad-btn ' + (state.theme === 'dark' ? '' : 'midad-btn-soft') + '" data-theme="dark">🌙 داكن</button>' +
+            '</div>' +
+            '<div style="font-weight:900;margin-bottom:8px;">🔤 حجم خط القراءة</div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+              '<button type="button" class="midad-btn ' + (state.fontSize === 'sm' ? '' : 'midad-btn-soft') + '" data-fs="sm">صغير</button>' +
+              '<button type="button" class="midad-btn ' + (state.fontSize === 'md' ? '' : 'midad-btn-soft') + '" data-fs="md">عادي</button>' +
+              '<button type="button" class="midad-btn ' + (state.fontSize === 'lg' ? '' : 'midad-btn-soft') + '" data-fs="lg">كبير</button>' +
+              '<button type="button" class="midad-btn ' + (state.fontSize === 'xl' ? '' : 'midad-btn-soft') + '" data-fs="xl">كبير جداً</button>' +
+            '</div>' +
+          '</div>';
+
+        bodyEl.querySelectorAll('[data-min]').forEach((b) => b.onclick = () => {
+          if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+          timerTotal = Number(b.dataset.min) * 60;
+          timerLeft = timerTotal;
+          renderTimerAndDisplay();
+        });
+        document.getElementById('midad-t-toggle').onclick = () => {
+          if (timerHandle) {
+            clearInterval(timerHandle);
+            timerHandle = null;
+            renderTimerAndDisplay();
+            return;
+          }
+          timerHandle = setInterval(() => {
+            if (timerLeft > 0) {
+              timerLeft -= 1;
+              const d = document.getElementById('midad-timer-display');
+              if (d) d.textContent = fmtTime(timerLeft);
+            } else {
+              clearInterval(timerHandle);
+              timerHandle = null;
+              state.pomoSessions = (state.pomoSessions || 0) + 1;
+              state.studyMinutes = (state.studyMinutes || 0) + Math.round(timerTotal / 60);
+              saveState();
+              timerLeft = timerTotal;
+              try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                osc.connect(ctx.destination);
+                osc.frequency.value = 660;
+                osc.start();
+                setTimeout(() => osc.stop(), 300);
+              } catch (e) {}
+              if (modal.classList.contains('show')) renderTimerAndDisplay();
+            }
+          }, 1000);
+          renderTimerAndDisplay();
+        };
+        document.getElementById('midad-t-reset').onclick = () => {
+          if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+          timerLeft = timerTotal;
+          renderTimerAndDisplay();
+        };
+        bodyEl.querySelectorAll('[data-theme]').forEach((b) => b.onclick = () => {
+          state.theme = b.dataset.theme;
+          applyDisplayPrefs();
+          saveState();
+          renderTimerAndDisplay();
+        });
+        bodyEl.querySelectorAll('[data-fs]').forEach((b) => b.onclick = () => {
+          state.fontSize = b.dataset.fs;
+          applyDisplayPrefs();
+          saveState();
+          renderTimerAndDisplay();
+        });
+      }
+
+      barBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.midadTab;
+          setActiveTab(tab);
+          if (tab === 'home') {
+            modal.classList.remove('show');
+            return;
+          }
+          if (tab === 'progress') renderProgress();
+          else if (tab === 'cards') renderCards();
+          else if (tab === 'notes') renderNotes();
+          else if (tab === 'timer') renderTimerAndDisplay();
+          modal.classList.add('show');
+        });
+      });
+
+      if (closeBtn) closeBtn.onclick = () => { modal.classList.remove('show'); setActiveTab('home'); };
+      if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) { modal.classList.remove('show'); setActiveTab('home'); } });
+    })();
+  </script>
+
 </body>
 </html>
